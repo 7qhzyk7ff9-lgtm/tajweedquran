@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proper Quran Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Lateef&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@400;600&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Quran navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">ق</div>
+          <div>
+            <h1>Proper Quran Reader</h1>
+            <p>Fonts, tajweed, calm reading</p>
+          </div>
+        </div>
+
+        <label class="search-box">
+          <span>Search surah</span>
+          <input id="surahSearch" type="search" placeholder="Al-Fatiha, Yasin, 36">
+        </label>
+
+        <div class="chapter-list" id="chapterList" aria-label="Surah list"></div>
+      </aside>
+
+      <main class="reader">
+        <header class="toolbar">
+          <button class="icon-button" id="menuButton" type="button" aria-label="Open surah list" title="Surah list">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="surah-title">
+            <p id="surahMeta">Surah 1</p>
+            <h2 id="surahName">Al-Fatiha</h2>
+          </div>
+          <div class="status-pill" id="sourceStatus">Offline starter text</div>
+        </header>
+
+        <section class="controls" aria-label="Reading controls">
+          <label>
+            Arabic font
+            <select id="fontSelect">
+              <option value="Amiri Quran">Amiri Quran</option>
+              <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+              <option value="Scheherazade New">Scheherazade New</option>
+              <option value="Lateef">Lateef</option>
+              <option value="Amiri">Amiri</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Reem Kufi">Reem Kufi</option>
+              <option value="serif">System serif</option>
+            </select>
+          </label>
+          <label>
+            Text size
+            <input id="sizeRange" type="range" min="28" max="64" value="42">
+          </label>
+          <label>
+            Line height
+            <input id="lineRange" type="range" min="1.7" max="2.8" step="0.1" value="2.2">
+          </label>
+          <div class="toggle-row">
+            <label class="toggle">
+              <input id="tajweedToggle" type="checkbox" checked>
+              <span>Tajweed colors</span>
+            </label>
+            <label class="toggle">
+              <input id="translationToggle" type="checkbox" checked>
+              <span>Translation</span>
+            </label>
+            <label class="toggle">
+              <input id="nightToggle" type="checkbox">
+              <span>Night</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="surah-card">
+          <div class="bismillah" id="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+          <div class="ayahs" id="ayahs" aria-live="polite"></div>
+        </section>
+
+        <section class="tajweed-guide" aria-label="Tajweed color guide">
+          <h3>Tajweed Guide</h3>
+          <div class="guide-grid">
+            <span><b class="rule-ghunna"></b> Ghunnah</span>
+            <span><b class="rule-ikhfa"></b> Ikhfa</span>
+            <span><b class="rule-idgham"></b> Idgham</span>
+            <span><b class="rule-iqlab"></b> Iqlab</span>
+            <span><b class="rule-qalqalah"></b> Qalqalah</span>
+            <span><b class="rule-madd"></b> Madd</span>
+            <span><b class="rule-ham-wasl"></b> Hamzat Wasl</span>
+            <span><b class="rule-laam"></b> Laam rules</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
